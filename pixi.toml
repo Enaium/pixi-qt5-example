@@ -1,0 +1,32 @@
+[workspace]
+authors = ["Enaium <Enaium@outlook.com>"]
+channels = ["conda-forge"]
+name = "pixi-qt"
+platforms = ["linux-64", "win-64", "osx-arm64"]
+version = "0.1.0"
+
+[dependencies]
+cmake = ">=4.4.0,<5"
+qt = ">=5.15.15,<6"
+
+[tasks.start]
+cmd = ".build/bin/example"
+depends-on = ["build"]
+
+[feature.build.dependencies]
+ninja = ">=1.13.2,<2"
+cxx-compiler = ">=1.11.0,<2"
+
+[environments]
+build = ["build"]
+
+[feature.build.tasks.configure]
+cmd = ["cmake", "-GNinja", "-S.", "-B.build"]
+inputs = ["CMakeLists.txt"]
+outputs = [".build/CMakeFiles/"]
+
+[feature.build.tasks.build]
+cmd = ["cmake", "--build", ".build"]
+depends-on = ["configure"]
+inputs = ["CMakeLists.txt", "src/*"]
+outputs = [".build/bin/example"]
